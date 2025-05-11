@@ -1,18 +1,20 @@
-The main idea is taken from [XlsxWriter.php](https://gist.github.com/kunicmarko20/e0292280344761efbc7ff376f7080fec). 
+# Symfony export xlsx
+
+The main idea is taken from [XlsxWriter.php](https://gist.github.com/kunicmarko20/e0292280344761efbc7ff376f7080fec).
 
 Except:
 - PHPOffice\PHPExcel has been replaced with PHPOffice\PhpSpreadsheet;
 - The class is used as a service to be able to use it anywhere and make changes to the file.
 
-![](https://img.shields.io/badge/license-MIT-green)
+![license-MIT-green](https://img.shields.io/badge/license-MIT-green)
 
-0. [Install](#Install)
-1. [Use Service](#Use-Service)
-2. [Customization](#Customization)
-3. [Use in SonataAdmin Export](#Use-in-SonataAdmin-Export)
-4. [Errors](#Errors)
+0. [Install](#install)
+1. [Use Service](#use-service)
+2. [Customization](#customization)
+3. [Use in SonataAdmin Export](#use-in-sonataadmin-export)
+4. [Errors](#errors)
 
-# Install
+## Install
 
 Run:
 
@@ -34,7 +36,7 @@ composer update
 php composer.phar update
 ```
 
-# Use Service
+## Use Service
 
 | Method | Parameters | Return | Description |
 |----------------|:---------:|:---------:|:----------------|
@@ -83,9 +85,9 @@ class ExportController extends AbstractController
     }
 }
 ```
-![](doc/0000.PNG)
+![Example of a result](doc/0000.PNG)
 
-# Customization
+## Customization
 
 | Method | Return  | Official Documentation |
 |----------------|:---------:|:----------------|
@@ -148,9 +150,9 @@ public function index(): Response
 }
 ```
 
-![](doc/0001.PNG)
+![Example of a result](doc/0001.PNG)
 
-# Use in SonataAdmin Export
+## Use in SonataAdmin Export
 
 Install if missing `SonataExporterBundle`
 ```bash
@@ -189,10 +191,10 @@ protected function configureExportFields(): array
 }
 ```
 
-# Errors
+## Errors
 
 If you see the error:
-```
+```log
 Attempted to call an undefined method named "toIterable" of class "Doctrine\ORM\Query"
 ```
 Then make sure that the __`doctrine/orm`__ version is __`2.8`__ or __higher__.
