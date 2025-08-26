@@ -5,6 +5,7 @@ The main idea is taken from [XlsxWriter.php](https://gist.github.com/kunicmarko2
 Except:
 - PHPOffice\PHPExcel has been replaced with PHPOffice\PhpSpreadsheet;
 - The class is used as a service to be able to use it anywhere and make changes to the file.
+- The `XlsxService` class is completely independent and can be used outside of Symfony.
 
 ![license-MIT-green](https://img.shields.io/badge/license-MIT-green)
 
@@ -36,7 +37,7 @@ composer update
 php composer.phar update
 ```
 
-## Use Service
+## Use XlsxService
 
 | Method | Parameters | Return | Description |
 |----------------|:---------:|:---------:|:----------------|
