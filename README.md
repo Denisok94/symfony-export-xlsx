@@ -153,6 +153,27 @@ public function index(): Response
 
 ![Example of a result](doc/0001.PNG)
 
+### Table class
+
+```php
+use Denisok94\SymfonyExportXlsxBundle\DBAL\Table as T;
+$worksheet = $this->export->getActiveSheet();
+//
+$value = $worksheet->getCell([T::A, 1])->getValue(); // A:1
+$worksheet->getCell([T::B, 2])->setValue($value); // B:2
+//
+$x = T::B;
+while ($x <= T::K) {
+    try {
+        // code...
+        $worksheet->getCell([$x, $y])->setValue($value);
+    } catch (\Throwable $th) {
+        throw new \RuntimeException('error set "' . T::getLetter($x) . ':' . $y . '":' . $th->getMassage());
+    }
+    $x++;
+}
+```
+
 ## Use in SonataAdmin Export
 
 Install if missing `SonataExporterBundle`
