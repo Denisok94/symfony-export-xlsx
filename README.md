@@ -10,14 +10,12 @@ Except:
 ![license-MIT-green](https://img.shields.io/badge/license-MIT-green)
 
 0. [Install](#install)
-1. [Use Service](#use-service)
+1. [Use XlsxService](#use-xlsxservice)
 2. [Customization](#customization)
 3. [Use in SonataAdmin Export](#use-in-sonataadmin-export)
 4. [Errors](#errors)
 
 ## Install
-
-Run:
 
 ```bash
 composer require --prefer-dist denisok94/symfony-export-xlsx
@@ -25,27 +23,15 @@ composer require --prefer-dist denisok94/symfony-export-xlsx
 php composer.phar require --prefer-dist denisok94/symfony-export-xlsx
 ```
 
-or add to the `require` section of your `composer.json` file:
-
-```json
-"denisok94/symfony-export-xlsx": "*"
-```
-
-```bash
-composer update
-# or
-php composer.phar update
-```
-
 ## Use XlsxService
 
 | Method | Parameters | Return | Description |
-|----------------|:---------:|:---------:|:----------------|
-| setFile() | string | self |  |
-| setDateTimeFormat() | string | self |  |
-| open() | - | - |  |
-| write() | array | - |  |
-| close() | - | - |  |
+| ---------------- | :---------: | :---------: | :---------------- |
+| setFile() | string | self | - |
+| setDateTimeFormat() | string | self | - |
+| open() | - | - | - |
+| write() | array | - | - |
+| close() | - | - | - |
 
 ```php
 namespace App\Controller;
@@ -90,11 +76,11 @@ class ExportController extends AbstractController
 
 ## Customization
 
-| Method | Return  | Official Documentation |
-|----------------|:---------:|:----------------|
-| getProperties() | Class Properties | https://phpoffice.github.io/PhpSpreadsheet/classes/PhpOffice-PhpSpreadsheet-Document-Properties.html |
-| getSpreadsheet() | Class Spreadsheet | https://phpoffice.github.io/PhpSpreadsheet/namespaces/phpoffice-phpspreadsheet.html |
-| getActiveSheet() | Class Worksheet | https://phpoffice.github.io/PhpSpreadsheet/namespaces/phpoffice-phpspreadsheet-worksheet.html |
+| Method | Return | Official Documentation |
+| ---------------- | :---------: | :---------------- |
+| getProperties() | Class Properties | [PhpSpreadsheet-Document-Properties](https://phpoffice.github.io/PhpSpreadsheet/classes/PhpOffice-PhpSpreadsheet-Document-Properties.html) |
+| getSpreadsheet() | Class Spreadsheet | [PhpSpreadsheet-Document-Spreadsheet](https://phpoffice.github.io/PhpSpreadsheet/namespaces/phpoffice-phpspreadsheet.html) |
+| getActiveSheet() | Class Worksheet | [PhpSpreadsheet-Document-ActiveSheet](https://phpoffice.github.io/PhpSpreadsheet/namespaces/phpoffice-phpspreadsheet-worksheet.html) |
 
 ```php
 use \Denisok94\SymfonyExportXlsxBundle\Service\XlsxService;
